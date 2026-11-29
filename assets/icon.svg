@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#00E0C6" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#00E0C6" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00E0C6" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#9DFFF2"/>
+      <stop offset="1" stop-color="#00E0C6" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="lower"><rect x="0" y="150" width="256" height="106"/></clipPath>
+  </defs>
+  <rect x="4" y="4" width="248" height="248" rx="58" fill="#050505" stroke="#1E1E1E" stroke-width="2"/>
+  <!-- scan cone -->
+  <path d="M128 66 L40 218 L216 218 Z" fill="url(#cone)"/>
+  <!-- sensor bar -->
+  <rect x="66" y="38" width="124" height="30" rx="15" fill="#1A1A1A" stroke="#2C2C2C" stroke-width="2"/>
+  <circle cx="92" cy="53" r="7" fill="#00E0C6"/>
+  <circle cx="128" cy="53" r="5" fill="#3A3A3A"/>
+  <circle cx="164" cy="53" r="7" fill="#00E0C6"/>
+  <!-- mesh cube: dim above the beam, bright below (already scanned) -->
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <g stroke="#00E0C6" stroke-opacity="0.35" stroke-width="4">
+      <path d="M128 106 L180 134 L128 162 L76 134 Z M76 134 L76 190 L128 218 L180 190 L180 134 M128 162 L128 218"/>
+      <path d="M76 134 L180 134 M128 106 L128 162 M76 134 L128 218 M128 162 L180 190"/>
+    </g>
+    <g clip-path="url(#lower)" stroke="#00E0C6" stroke-width="5">
+      <path d="M128 106 L180 134 L128 162 L76 134 Z M76 134 L76 190 L128 218 L180 190 L180 134 M128 162 L128 218"/>
+      <path d="M76 134 L180 134 M128 106 L128 162 M76 134 L128 218 M128 162 L180 190"/>
+    </g>
+  </g>
+  <g clip-path="url(#lower)">
+    <path d="M128 162 L76 134 L76 190 L128 218 Z" fill="#00E0C6" fill-opacity="0.16"/>
+    <path d="M128 162 L180 134 L180 190 L128 218 Z" fill="#00E0C6" fill-opacity="0.30"/>
+  </g>
+  <!-- scan beam -->
+  <rect x="34" y="147" width="188" height="6" rx="3" fill="url(#beam)"/>
+</svg>
